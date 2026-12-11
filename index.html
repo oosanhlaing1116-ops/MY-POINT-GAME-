@@ -134,6 +134,7 @@ if(!configured){
     try{await savePlayer();message(gameStatus,"နေ့စဉ် Demo Bonus +10 P ရပါပြီ။");}catch(error){message(gameStatus,"သိမ်းမရပါ: "+error.message);}
   });
 }else{
+  document.getElementById("demoLogin").hidden=true;
   const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
   loginButton.addEventListener("click",async()=>{
     loginButton.disabled=true;message(loginStatus,"Google အကောင့်ချိတ်ဆက်နေသည်...");
