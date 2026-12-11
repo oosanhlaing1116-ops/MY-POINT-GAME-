@@ -6,40 +6,146 @@
 <meta name="theme-color" content="#10152b">
 <title>MY POINT GAME</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151d35;--line:#293653;--gold:#ffd166;--muted:#aab5cc;--blue:#6ea8fe}
+:root{color-scheme:dark;--panel:#151d35;--line:#293653;--gold:#ffd166;--muted:#aab5cc}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#202c50 0,#0b1020 55%);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;color:#f5f7ff;min-height:100vh}
 header{padding:22px 16px;text-align:center}h1{margin:0;color:var(--gold);font-size:clamp(26px,6vw,38px)}header p{color:var(--muted);margin:8px 0}
-main{max-width:980px;margin:auto;padding:0 14px 40px}.wallet{background:linear-gradient(120deg,#263b68,#172442);border:1px solid #45618d;border-radius:18px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.wallet small{color:#c4d2ee}.points{font-size:34px;font-weight:800;color:var(--gold)}
-button{border:0;border-radius:12px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer;background:var(--gold);color:#252033}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#30466f;color:white}.notice{color:#ffe3a3;background:#392e1d;border:1px solid #72572a;padding:12px 14px;border-radius:12px;margin:14px 0;font-size:13px}
-h2{font-size:21px;margin:26px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.hero{font-size:48px}.card h3{margin:5px 0}.muted{color:var(--muted);font-size:14px}.level{color:var(--gold);font-weight:700;margin:8px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.cost{color:#b8d4ff;font-size:13px;margin:10px 0}.package{display:flex;justify-content:space-between;align-items:center;gap:10px}.package strong{color:var(--gold)}footer{text-align:center;color:#7f8ba5;font-size:12px;margin:30px 0}
+main{max-width:980px;margin:auto;padding:0 14px 40px}.panel,.wallet,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.wallet{background:linear-gradient(120deg,#263b68,#172442);border-color:#45618d;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.wallet small{color:#c4d2ee}.points{font-size:34px;font-weight:800;color:var(--gold)}
+button{border:0;border-radius:12px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer;background:var(--gold);color:#252033}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#30466f;color:white}.google{background:white;color:#222;width:100%;max-width:360px}.notice{color:#ffe3a3;background:#392e1d;border:1px solid #72572a;padding:12px 14px;border-radius:12px;margin:14px 0;font-size:13px}.status{color:#c4d2ee;font-size:14px;margin:12px 0;min-height:22px}
+h2{font-size:21px;margin:26px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.hero{font-size:48px}.card h3{margin:5px 0}.muted{color:var(--muted);font-size:14px}.level{color:var(--gold);font-weight:700;margin:8px 0}.cost{color:#b8d4ff;font-size:13px;margin:10px 0}.package{display:flex;justify-content:space-between;align-items:center;gap:10px}.package strong{color:var(--gold)}.profile{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#30466f}#game[hidden],#login[hidden]{display:none!important}footer{text-align:center;color:#7f8ba5;font-size:12px;margin:30px 0}
 </style>
 </head>
 <body>
 <header><h1>⚔️ MY POINT GAME</h1><p>Hero တွေကို Level တင်ပြီး ဂိမ်းကစားပါ</p></header>
 <main>
-<section class="wallet"><div><small>သင့်ရဲ့ လက်ကျန် Point</small><div class="points" id="points">100 P</div></div><div><button class="secondary" id="daily">နေ့စဉ် Bonus +10 P</button></div></section>
-<div class="notice">စမ်းသပ် Demo သာဖြစ်ပါတယ်။ လက်ရှိ Point များသည် စမ်းသပ်ရန်အတွက်သာဖြစ်ပြီး ငွေတကယ်ပေးချေခြင်း၊ ငွေထုတ်ခြင်း မရှိသေးပါ။</div>
-<h2>🛒 Point စမ်းသပ်ဖြည့်ရန်</h2>
-<section class="grid">
- <article class="card package"><div><strong>100 P</strong><div class="muted">Demo Point</div></div><button class="secondary" data-add="100">အခမဲ့ စမ်းမယ်</button></article>
- <article class="card package"><div><strong>500 P</strong><div class="muted">Demo Point</div></div><button class="secondary" data-add="500">အခမဲ့ စမ်းမယ်</button></article>
- <article class="card package"><div><strong>1,000 P</strong><div class="muted">Demo Point</div></div><button class="secondary" data-add="1000">အခမဲ့ စမ်းမယ်</button></article>
+<section id="login" class="panel">
+  <h2>အကောင့်ဝင်ရန်</h2>
+  <p class="muted">Google အကောင့်ဖြင့် ဝင်ရောက်ပြီး သင့်ရဲ့ Point နဲ့ Hero Level တွေကို သိမ်းထားနိုင်ပါတယ်။</p>
+  <button id="googleLogin" class="google">🔵 Continue with Google</button>
+  <div id="loginStatus" class="status" role="status"></div>
 </section>
-<h2>🦸 သင့်ရဲ့ Hero များ</h2>
-<section class="grid" id="heroes">
- <article class="card" data-hero="warrior"><div class="hero">🛡️</div><h3>Warrior</h3><div class="level">Level <span class="lv">1</span></div><div class="muted">အားကောင်းတဲ့ ကာကွယ်ရေးသူရဲကောင်း</div><div class="cost">နောက် Level တင်ရန်: <span class="price">20</span> P</div><button class="upgrade">Level တင်မယ်</button></article>
- <article class="card" data-hero="mage"><div class="hero">🧙</div><h3>Mage</h3><div class="level">Level <span class="lv">1</span></div><div class="muted">မှော်စွမ်းအားမြင့်တဲ့ သူရဲကောင်း</div><div class="cost">နောက် Level တင်ရန်: <span class="price">20</span> P</div><button class="upgrade">Level တင်မယ်</button></article>
- <article class="card" data-hero="archer"><div class="hero">🏹</div><h3>Archer</h3><div class="level">Level <span class="lv">1</span></div><div class="muted">အဝေးကနေ တိုက်ခိုက်နိုင်သူ</div><div class="cost">နောက် Level တင်ရန်: <span class="price">20</span> P</div><button class="upgrade">Level တင်မယ်</button></article>
+<section id="game" hidden>
+  <section class="panel profile">
+    <img id="avatar" class="avatar" alt="Profile picture">
+    <div style="flex:1;min-width:180px"><strong id="playerName">Player</strong><div class="muted" id="playerEmail"></div></div>
+    <button id="logout" class="secondary">ထွက်မယ်</button>
+  </section>
+  <section class="wallet" style="margin-top:14px"><div><small>သင့်ရဲ့ လက်ကျန် Point</small><div class="points" id="points">100 P</div></div><button class="secondary" id="daily">နေ့စဉ် Bonus +10 P</button></section>
+  <div class="notice">Demo စမ်းသပ်မှုသာဖြစ်သည်။ Point များသည် အတုအယောင်ဂိမ်းအမှတ်များသာဖြစ်ပြီး ငွေတကယ်ပေးချေခြင်း၊ ငွေထုတ်ခြင်း မရှိပါ။ Demo Point ဖြည့်ခလုတ်ကို စမ်းသပ်ချိန်တွင်သာ အသုံးပြုပါ။</div>
+  <h2>🛒 Demo Point ဖြည့်ရန်</h2>
+  <section class="grid">
+    <article class="card package"><div><strong>100 P</strong><div class="muted">Demo Point</div></div><button class="secondary" data-add="100">စမ်းမယ်</button></article>
+    <article class="card package"><div><strong>500 P</strong><div class="muted">Demo Point</div></div><button class="secondary" data-add="500">စမ်းမယ်</button></article>
+    <article class="card package"><div><strong>1,000 P</strong><div class="muted">Demo Point</div></div><button class="secondary" data-add="1000">စမ်းမယ်</button></article>
+  </section>
+  <h2>🦸 သင့်ရဲ့ Hero များ</h2>
+  <section class="grid" id="heroes">
+    <article class="card" data-hero="warrior"><div class="hero">🛡️</div><h3>Warrior</h3><div class="level">Level <span class="lv">1</span></div><div class="muted">အားကောင်းတဲ့ ကာကွယ်ရေးသူရဲကောင်း</div><div class="cost">နောက် Level တင်ရန်: <span class="price">20</span> P</div><button class="upgrade">Level တင်မယ်</button></article>
+    <article class="card" data-hero="mage"><div class="hero">🧙</div><h3>Mage</h3><div class="level">Level <span class="lv">1</span></div><div class="muted">မှော်စွမ်းအားမြင့်တဲ့ သူရဲကောင်း</div><div class="cost">နောက် Level တင်ရန်: <span class="price">20</span> P</div><button class="upgrade">Level တင်မယ်</button></article>
+    <article class="card" data-hero="archer"><div class="hero">🏹</div><h3>Archer</h3><div class="level">Level <span class="lv">1</span></div><div class="muted">အဝေးကနေ တိုက်ခိုက်နိုင်သူ</div><div class="cost">နောက် Level တင်ရန်: <span class="price">20</span> P</div><button class="upgrade">Level တင်မယ်</button></article>
+  </section>
+  <div id="gameStatus" class="status" role="status"></div>
 </section>
-<footer>MY POINT GAME • Prototype v0.1</footer>
+<footer>MY POINT GAME • Prototype v0.2</footer>
 </main>
-<script>
-let points=100;const levels={warrior:1,mage:1,archer:1};let bonusTaken=false;
-function render(){document.getElementById('points').textContent=points.toLocaleString()+' P';document.querySelectorAll('[data-hero]').forEach(card=>{const id=card.dataset.hero,lv=levels[id],price=lv*20;card.querySelector('.lv').textContent=lv;card.querySelector('.price').textContent=price;card.querySelector('.upgrade').disabled=points<price;});}
-document.querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click',()=>{points+=Number(btn.dataset.add);render();alert('Demo Point ထည့်ပြီးပါပြီ။');}));
-document.querySelectorAll('.upgrade').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-hero]'),id=card.dataset.hero,price=levels[id]*20;if(points<price)return;points-=price;levels[id]++;render();alert(card.querySelector('h3').textContent+' ကို Level '+levels[id]+' တင်ပြီးပါပြီ။');}));
-document.getElementById('daily').addEventListener('click',()=>{if(bonusTaken){alert('ဒီနေ့ Bonus ယူပြီးပါပြီ။');return;}bonusTaken=true;points+=10;render();document.getElementById('daily').disabled=true;alert('နေ့စဉ် Demo Bonus +10 P ရပါပြီ။');});
-render();
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// Replace these values with the Firebase Web App config from Firebase Console.
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_APP_ID"
+};
+const configured = Object.values(firebaseConfig).every(v => v && !String(v).startsWith("YOUR_"));
+const login = document.getElementById("login");
+const game = document.getElementById("game");
+const loginStatus = document.getElementById("loginStatus");
+const gameStatus = document.getElementById("gameStatus");
+const loginButton = document.getElementById("googleLogin");
+let auth, db, currentUser, player = {points:100,levels:{warrior:1,mage:1,archer:1},lastBonusDate:null};
+
+function message(el, text){ el.textContent = text; }
+function todayKey(){ return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kuala_Lumpur"}).format(new Date()); }
+function render(){
+  document.getElementById("points").textContent = Number(player.points).toLocaleString()+" P";
+  document.querySelectorAll("[data-hero]").forEach(card=>{
+    const id=card.dataset.hero, level=Number(player.levels[id]||1), price=level*20;
+    card.querySelector(".lv").textContent=level;
+    card.querySelector(".price").textContent=price;
+    card.querySelector(".upgrade").disabled=player.points<price;
+  });
+  document.getElementById("daily").disabled=player.lastBonusDate===todayKey();
+}
+async function savePlayer(){
+  if(!currentUser) return;
+  await setDoc(doc(db,"users",currentUser.uid),{
+    points:player.points, levels:player.levels, lastBonusDate:player.lastBonusDate||null,
+    displayName:currentUser.displayName||"", email:currentUser.email||"",
+    photoURL:currentUser.photoURL||"", updatedAt:serverTimestamp()
+  },{merge:true});
+}
+async function loadPlayer(user){
+  currentUser=user;
+  const ref=doc(db,"users",user.uid);
+  const snap=await getDoc(ref);
+  if(!snap.exists()){
+    player={points:100,levels:{warrior:1,mage:1,archer:1},lastBonusDate:null};
+    await savePlayer();
+  }else{
+    const d=snap.data();
+    player={points:Number.isFinite(d.points)?d.points:100,levels:{warrior:1,mage:1,archer:1,...(d.levels||{})},lastBonusDate:d.lastBonusDate||null};
+  }
+  document.getElementById("playerName").textContent=user.displayName||"Player";
+  document.getElementById("playerEmail").textContent=user.email||"";
+  const avatar=document.getElementById("avatar");
+  if(user.photoURL){avatar.src=user.photoURL;avatar.hidden=false;}else{avatar.removeAttribute("src");}
+  login.hidden=true;game.hidden=false;render();message(gameStatus,"အကောင့်အချက်အလက် သိမ်းဆည်းပြီးပါပြီ။");
+}
+if(!configured){
+  loginButton.disabled=true;
+  message(loginStatus,"Firebase ချိတ်ဆက်ရန် လိုအပ်နေပါသေးသည်။ README.md ထဲက အဆင့်များအတိုင်း Firebase Config ထည့်ပါ။");
+}else{
+  const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+  loginButton.addEventListener("click",async()=>{
+    loginButton.disabled=true;message(loginStatus,"Google အကောင့်ချိတ်ဆက်နေသည်...");
+    try{await signInWithPopup(auth,new GoogleAuthProvider());}
+    catch(error){message(loginStatus,"ဝင်မရပါ: "+(error.message||error.code));}
+    finally{loginButton.disabled=false;}
+  });
+  onAuthStateChanged(auth,async user=>{
+    if(!user){currentUser=null;login.hidden=false;game.hidden=true;return;}
+    try{await loadPlayer(user);}catch(error){message(gameStatus,"ဒေတာဖတ်မရပါ: "+error.message);}
+  });
+  document.getElementById("logout").addEventListener("click",()=>signOut(auth));
+  document.querySelectorAll("[data-add]").forEach(btn=>btn.addEventListener("click",async()=>{
+    player.points+=Number(btn.dataset.add);render();
+    try{await savePlayer();message(gameStatus,"Demo Point ထည့်ပြီး သိမ်းဆည်းပြီးပါပြီ။");}
+    catch(error){message(gameStatus,"သိမ်းမရပါ: "+error.message);}
+  }));
+  document.querySelectorAll(".upgrade").forEach(btn=>btn.addEventListener("click",async()=>{
+    const card=btn.closest("[data-hero]"),id=card.dataset.hero,price=Number(player.levels[id]||1)*20;
+    if(player.points<price)return;
+    player.points-=price;player.levels[id]=(player.levels[id]||1)+1;render();
+    try{await savePlayer();message(gameStatus,card.querySelector("h3").textContent+" Level "+player.levels[id]+" ရပါပြီ။");}
+    catch(error){message(gameStatus,"သိမ်းမရပါ: "+error.message);}
+  }));
+  document.getElementById("daily").addEventListener("click",async()=>{
+    const ref=doc(db,"users",currentUser.uid),today=todayKey();
+    try{
+      await runTransaction(db,async tx=>{
+        const snap=await tx.get(ref),data=snap.data()||{};
+        if(data.lastBonusDate===today) throw new Error("ဒီနေ့ Bonus ယူပြီးပါပြီ။");
+        tx.set(ref,{points:Number(data.points||0)+10,lastBonusDate:today,updatedAt:serverTimestamp()},{merge:true});
+      });
+      const snap=await getDoc(ref),d=snap.data();
+      player.points=Number(d.points||0);player.lastBonusDate=d.lastBonusDate||today;render();
+      message(gameStatus,"နေ့စဉ် Demo Bonus +10 P ရပါပြီ။");
+    }catch(error){message(gameStatus,error.message||"Bonus မရပါ။");}
+  });
+}
 </script>
 </body>
 </html>
