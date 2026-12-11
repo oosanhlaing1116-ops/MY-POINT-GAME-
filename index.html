@@ -21,6 +21,7 @@ h2{font-size:21px;margin:26px 0 12px}.grid{display:grid;grid-template-columns:re
   <h2>အကောင့်ဝင်ရန်</h2>
   <p class="muted">Google အကောင့်ဖြင့် ဝင်ရောက်ပြီး သင့်ရဲ့ Point နဲ့ Hero Level တွေကို သိမ်းထားနိုင်ပါတယ်။</p>
   <button id="googleLogin" class="google">🔵 Continue with Google</button>
+  <button id="demoLogin" class="secondary" style="width:100%;max-width:360px;margin-top:10px">🎮 အကောင့်မလိုဘဲ စမ်းကစားမယ်</button>
   <div id="loginStatus" class="status" role="status"></div>
 </section>
 <section id="game" hidden>
@@ -65,7 +66,7 @@ const game = document.getElementById("game");
 const loginStatus = document.getElementById("loginStatus");
 const gameStatus = document.getElementById("gameStatus");
 const loginButton = document.getElementById("googleLogin");
-let auth, db, currentUser, player = {points:100,levels:{warrior:1,mage:1,archer:1},lastBonusDate:null};
+let auth, db, currentUser, demoMode=false, player = {points:100,levels:{warrior:1,mage:1,archer:1},lastBonusDate:null};
 
 function message(el, text){ el.textContent = text; }
 function todayKey(){ return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kuala_Lumpur"}).format(new Date()); }
@@ -80,6 +81,7 @@ function render(){
   document.getElementById("daily").disabled=player.lastBonusDate===todayKey();
 }
 async function savePlayer(){
+  if(demoMode){ localStorage.setItem("mypointgame-demo",JSON.stringify(player)); return; }
   if(!currentUser) return;
   await setDoc(doc(db,"users",currentUser.uid),{
     points:player.points, levels:player.levels, lastBonusDate:player.lastBonusDate||null,
@@ -106,7 +108,31 @@ async function loadPlayer(user){
 }
 if(!configured){
   loginButton.disabled=true;
-  message(loginStatus,"Firebase ချိတ်ဆက်ရန် လိုအပ်နေပါသေးသည်။ README.md ထဲက အဆင့်များအတိုင်း Firebase Config ထည့်ပါ။");
+  message(loginStatus,"Google Login မချိတ်ရသေးပါ။ အောက်က Demo ခလုတ်နဲ့ အခုချက်ချင်း စမ်းကစားနိုင်ပါတယ်။");
+  document.getElementById("demoLogin").addEventListener("click",()=>{
+    demoMode=true;
+    try{const saved=JSON.parse(localStorage.getItem("mypointgame-demo")||"null");if(saved)player={...player,...saved,levels:{...player.levels,...(saved.levels||{})}};}catch{}
+    document.getElementById("playerName").textContent="Demo Player";
+    document.getElementById("playerEmail").textContent="ဒီဖုန်းထဲမှာသာ သိမ်းဆည်းမည်";
+    document.getElementById("avatar").hidden=true;
+    login.hidden=true;game.hidden=false;render();
+    message(gameStatus,"စမ်းသပ်ကစားမှု စတင်ပါပြီ။ ဒေတာကို ဒီဖုန်း Browser ထဲမှာသာ သိမ်းပါမယ်။");
+  });
+  document.querySelectorAll("[data-add]").forEach(btn=>btn.addEventListener("click",async()=>{
+    player.points+=Number(btn.dataset.add);render();
+    try{await savePlayer();message(gameStatus,"Demo Point ထည့်ပြီးပါပြီ။");}catch(error){message(gameStatus,"သိမ်းမရပါ: "+error.message);}
+  }));
+  document.querySelectorAll(".upgrade").forEach(btn=>btn.addEventListener("click",async()=>{
+    const card=btn.closest("[data-hero]"),id=card.dataset.hero,price=Number(player.levels[id]||1)*20;
+    if(player.points<price)return;
+    player.points-=price;player.levels[id]=(player.levels[id]||1)+1;render();
+    try{await savePlayer();message(gameStatus,card.querySelector("h3").textContent+" Level "+player.levels[id]+" ရပါပြီ။");}catch(error){message(gameStatus,"သိမ်းမရပါ: "+error.message);}
+  }));
+  document.getElementById("daily").addEventListener("click",async()=>{
+    if(player.lastBonusDate===todayKey()){message(gameStatus,"ဒီနေ့ Bonus ယူပြီးပါပြီ။");return;}
+    player.points+=10;player.lastBonusDate=todayKey();render();
+    try{await savePlayer();message(gameStatus,"နေ့စဉ် Demo Bonus +10 P ရပါပြီ။");}catch(error){message(gameStatus,"သိမ်းမရပါ: "+error.message);}
+  });
 }else{
   const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
   loginButton.addEventListener("click",async()=>{
