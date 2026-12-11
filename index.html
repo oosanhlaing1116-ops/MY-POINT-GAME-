@@ -49,9 +49,6 @@ h2{font-size:21px;margin:26px 0 12px}.grid{display:grid;grid-template-columns:re
 <footer>MY POINT GAME • Prototype v0.2</footer>
 </main>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 // Replace these values with the Firebase Web App config from Firebase Console.
 const firebaseConfig = {
@@ -135,6 +132,15 @@ if(!configured){
   });
 }else{
   document.getElementById("demoLogin").hidden=true;
+  // Load Firebase only when configured; the offline demo must work without Firebase/CDN access.
+  const [firebaseApp, firebaseAuth, firebaseStore] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+    import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+  ]);
+  const { initializeApp } = firebaseApp;
+  const { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } = firebaseAuth;
+  const { getFirestore, doc, getDoc, setDoc, runTransaction, serverTimestamp } = firebaseStore;
   const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
   loginButton.addEventListener("click",async()=>{
     loginButton.disabled=true;message(loginStatus,"Google အကောင့်ချိတ်ဆက်နေသည်...");
